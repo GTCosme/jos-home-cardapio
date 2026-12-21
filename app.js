@@ -53,7 +53,7 @@ const products = [
   { ...makeProduct("mousse-maracuja", "Mousse de maracujá", "Porção individual • 180 g", "Mousses", "180 g", 15, image.mousseMaracuja), photoNote: null },
   makeProduct("pudim-individual", "Pudim", "Porção individual • 110 g", "Outros", "110 g", 8, image.pudim),
   makeProduct("torta-individual", "Torta holandesa", "Porção individual • 110 g", "Outros", "110 g", 8, image.tortaHolandesa),
-  { ...makeProduct("copinho-super-chocolate", "Copo da felicidade super chocolate", "Porção individual • 150 g", "Outros", "150 g", 16, image.copoFelicidadeSuperChocolate), photoNote: null },
+  { ...makeProduct("copinho-super-chocolate", "Copo da felicidade super chocolate", "Brownie em cubos, creme de Ninho trufado e Nutella original • Porção individual • 150 g", "Outros", "150 g", 16, image.copoFelicidadeSuperChocolate), photoNote: null },
   makeProduct("pudim-familia", "Pudim para compartilhar", "Pudim de leite • 1,1 kg", "Travessas", "1,1 kg", 50, image.pudimCompartilhar),
   makeProduct("torta-holandesa-travessa", "Torta holandesa na travessa", "Sob encomenda • 2 kg", "Travessas", "2 kg", 100, image.tortaHolandesaTravessa),
   makeProduct("bombom-uva", "Bombom de uva na travessa", "Uvas frescas, creme e cobertura de chocolate • 2 kg.", "Travessas", "2 kg", 100, image.bombomUva),
