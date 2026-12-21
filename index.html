@@ -124,11 +124,37 @@
         <button class="text-button" id="back-to-menu" type="button">Escolher meus doces</button>
       </div>
       <div class="cart-footer" id="cart-footer" hidden>
+        <div class="customer-fields">
+          <label>
+            <span>Nome do cliente</span>
+            <input id="customer-name" type="text" autocomplete="name" placeholder="Nome" />
+          </label>
+          <label>
+            <span>Telefone</span>
+            <input id="customer-phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" />
+          </label>
+        </div>
         <div class="cart-total"><span id="cart-total-label">Total do pedido</span><strong id="cart-total">R$ 0,00</strong></div>
+        <button class="print-button" id="print-button" type="button">Imprimir comanda <span aria-hidden="true">⎙</span></button>
         <button class="checkout-button" id="checkout-button" type="button">Continuar pelo WhatsApp <span aria-hidden="true">↗</span></button>
         <p class="checkout-hint" id="checkout-hint">O pedido será preparado para você enviar pelo WhatsApp.</p>
       </div>
     </aside>
+
+    <section class="print-ticket" id="print-ticket" aria-hidden="true">
+      <header class="print-header">
+        <img src="assets/logo-jos-home.jpeg" alt="" />
+        <h1>JO'S HOME</h1>
+        <p>COMANDA DE PEDIDO</p>
+      </header>
+      <div id="print-meta"></div>
+      <div class="print-divider"></div>
+      <div id="print-items"></div>
+      <div class="print-divider"></div>
+      <div id="print-total"></div>
+      <footer>Feito com carinho ♡</footer>
+    </section>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

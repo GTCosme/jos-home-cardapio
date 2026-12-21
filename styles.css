@@ -387,8 +387,14 @@ h1 em, h2 em { color: #d45d73; font-weight: inherit; }
 .cart-footer { padding-top: 19px; border-top: 1px solid var(--line); }
 .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; color: #856c66; font-size: 13px; }
 .cart-total strong { color: var(--berry); font-size: 17px; }
+.customer-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.customer-fields label { display: flex; flex-direction: column; gap: 5px; color: #856c66; font-size: 10px; font-weight: 700; }
+.customer-fields input { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--brown); padding: 0 9px; outline: 0; font-size: 12px; }
+.customer-fields input:focus { border-color: #df9da9; }
+.print-button { width: 100%; margin-bottom: 8px; border: 1px solid #dfb7bd; border-radius: 999px; background: white; color: var(--berry); padding: 12px 15px; cursor: pointer; font-size: 12px; font-weight: 700; }
 .checkout-button { width: 100%; padding: 15px; }
 .checkout-hint { margin: 11px 0 0; color: #a18a84; font-size: 10px; text-align: center; }
+.print-ticket { display: none; }
 .toast {
   position: fixed;
   z-index: 20;
@@ -452,6 +458,25 @@ body.cart-open { overflow: hidden; }
   .site-footer p { width: 100%; order: 1; }
   .site-footer > span { width: 100%; order: 2; }
 }
+@media print {
+  @page { size: 80mm auto; margin: 4mm; }
+  body { background: white !important; }
+  body > *:not(.print-ticket) { display: none !important; }
+  .print-ticket { display: block !important; width: 72mm; margin: 0 auto; color: #000; font-family: "Courier New", monospace; font-size: 13px; }
+  .print-header { text-align: center; }
+  .print-header img { width: 28mm; height: 28mm; object-fit: cover; border-radius: 50%; }
+  .print-header h1 { margin: 2mm 0 0; font-family: "Courier New", monospace; font-size: 20px; }
+  .print-header p { margin: 1mm 0 3mm; font-size: 13px; }
+  #print-meta p { margin: 1mm 0; }
+  .print-divider { margin: 3mm 0; border-top: 1px dashed #000; }
+  .print-item { display: flex; justify-content: space-between; gap: 3mm; margin: 2mm 0; font-size: 13px; }
+  .print-item > div { max-width: 48mm; }
+  .print-item small { display: block; margin-top: 1mm; }
+  #print-total { display: grid; grid-template-columns: 1fr auto; font-size: 15px; }
+  #print-total small { grid-column: 1 / -1; margin-top: 1mm; font-size: 10px; }
+  .print-ticket footer { margin-top: 5mm; text-align: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

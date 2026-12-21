@@ -87,6 +87,12 @@ const cartTotal = document.querySelector("#cart-total");
 const cartTotalLabel = document.querySelector("#cart-total-label");
 const checkoutHint = document.querySelector("#checkout-hint");
 const checkoutButton = document.querySelector("#checkout-button");
+const printButton = document.querySelector("#print-button");
+const customerName = document.querySelector("#customer-name");
+const customerPhone = document.querySelector("#customer-phone");
+const printMeta = document.querySelector("#print-meta");
+const printItems = document.querySelector("#print-items");
+const printTotal = document.querySelector("#print-total");
 const toast = document.querySelector("#toast");
 const whatsappNumber = "5519989382712";
 
@@ -237,6 +243,47 @@ document.querySelector("#back-to-menu").addEventListener("click", () => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && cartDrawer.classList.contains("is-open")) closeCart();
+});
+
+printButton.addEventListener("click", () => {
+  if (cart.size === 0) {
+    showToast("Adicione pelo menos um item antes de imprimir.");
+    return;
+  }
+
+  const name = customerName.value.trim();
+  const phone = customerPhone.value.trim();
+  const now = new Date();
+  const date = now.toLocaleDateString("pt-BR");
+  const time = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  const entries = [...cart.entries()];
+  const total = entries.reduce((sum, [id, count]) => {
+    const product = products.find((item) => item.id === id);
+    return sum + (product.price ?? 0) * count;
+  }, 0);
+  const hasUnpricedItems = entries.some(([id]) => products.find((item) => item.id === id).price === null);
+
+  printMeta.innerHTML = `
+    <p><strong>Data:</strong> ${date} - ${time}</p>
+    <p><strong>Cliente:</strong> ${name || "Não informado"}</p>
+    <p><strong>Telefone:</strong> ${phone || "Não informado"}</p>
+  `;
+  printItems.innerHTML = entries.map(([id, count]) => {
+    const product = products.find((item) => item.id === id);
+    const lineTotal = product.price === null ? "A confirmar" : currency.format(product.price * count);
+    return `
+      <div class="print-item">
+        <div><strong>${count}x ${product.name}</strong><small>${product.description}</small></div>
+        <strong>${lineTotal}</strong>
+      </div>
+    `;
+  }).join("");
+  printTotal.innerHTML = hasUnpricedItems
+    ? `<strong>Subtotal parcial:</strong><strong>${currency.format(total)}</strong><small>Há itens com preço a confirmar</small>`
+    : `<strong>Total:</strong><strong>${currency.format(total)}</strong>`;
+
+  window.print();
 });
 
 checkoutButton.addEventListener("click", () => {
