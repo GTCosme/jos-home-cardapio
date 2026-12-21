@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Doces feitos com carinho na Jo's Home. Escolha seus favoritos e monte seu pedido."
+    />
+    <meta name="theme-color" content="#fff9f5" />
+    <title>Jo's Home — Doces feitos com carinho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Jo's Home, início">
+        <img class="brand-logo" src="assets/logo-jos-home.jpeg" alt="Logo da Jo's Home" />
+        <span class="brand-name">Jo's <span>Home</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Nossa cozinha</a>
+      </nav>
+      <button class="cart-button" id="cart-toggle" type="button" aria-label="Abrir sacola">
+        <span class="bag-icon" aria-hidden="true">♡</span>
+        <span class="cart-label">Minha sacola</span>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> FEITO EM CASA, COM AMOR</span>
+          <h1 id="hero-title">Um docinho<br />muda o <em>dia.</em></h1>
+          <p>Receitas artesanais, ingredientes de verdade e aquele gostinho de quero mais.</p>
+          <a class="primary-button" href="#cardapio">Explorar o cardápio <span aria-hidden="true">↓</span></a>
+          <div class="hero-note"><span aria-hidden="true">♡</span> Preparado com carinho pela Jo</div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-photo">
+            <img
+              src="assets/cheesecake-frutas-vermelhas.png"
+              alt="Cheesecake de frutas vermelhas feito pela Jo's Home"
+            />
+          </div>
+          <div class="floating-note"><span>feito à mão</span><strong>e de coração ♡</strong></div>
+          <span class="sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><span>DOCE<br />COMO<br />ABRAÇO</span><b>♡</b></div>
+      </section>
+
+      <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ESCOLHIDOS COM CARINHO</span>
+            <h2 id="menu-title">Nosso <em>cardápio</em></h2>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Buscar doce</span>
+            <input id="search-input" type="search" placeholder="O que deu vontade?" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="category-list" id="category-list" role="group" aria-label="Filtrar por categoria">
+          <button class="category-chip is-active" type="button" data-category="Todos" aria-pressed="true">Todos os doces</button>
+          <button class="category-chip" type="button" data-category="Bolo de pote" aria-pressed="false">Bolo de pote</button>
+          <button class="category-chip" type="button" data-category="Vulcões" aria-pressed="false">Vulcões</button>
+          <button class="category-chip" type="button" data-category="Brownies" aria-pressed="false">Brownies</button>
+          <button class="category-chip" type="button" data-category="Mousses" aria-pressed="false">Mousses</button>
+          <button class="category-chip" type="button" data-category="Outros" aria-pressed="false">Outros</button>
+          <button class="category-chip" type="button" data-category="Travessas" aria-pressed="false">Travessas</button>
+        </div>
+
+        <div class="menu-meta">
+          <p>Feitos hoje, para deixar seu dia mais gostoso <span aria-hidden="true">♡</span></p>
+          <span id="results-count" aria-live="polite"></span>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">🍰</span>
+          <h3>Não encontramos esse docinho</h3>
+          <p>Tente outro nome ou escolha uma categoria diferente.</p>
+        </div>
+      </section>
+
+      <section class="love-note" id="sobre">
+        <div class="love-mark" aria-hidden="true">♡</div>
+        <div>
+          <span class="eyebrow">UM POUQUINHO DA NOSSA COZINHA</span>
+          <h2>Do forno da Jo<br />para o seu <em>coração.</em></h2>
+          <p>Cada receita é preparada em pequenos lotes, com calma, ingredientes escolhidos e muito amor. Porque os melhores momentos também têm gosto de doce.</p>
+        </div>
+        <div class="love-doodle" aria-hidden="true">feito<br />com amor <span>♥</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">Jo's Home <span>♡</span></a>
+      <p>Doces feitos com carinho, do jeitinho que a gente gosta.</p>
+      <span>© <span id="current-year"></span> Jo's Home</span>
+    </footer>
+
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="cart-header">
+        <div><span class="eyebrow">SEU MOMENTO DOCE</span><h2 id="cart-title">Minha sacola</h2></div>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Fechar sacola">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">
+        <span aria-hidden="true">♡</span>
+        <p>Sua sacola ainda está vazia.</p>
+        <button class="text-button" id="back-to-menu" type="button">Escolher meus doces</button>
+      </div>
+      <div class="cart-footer" id="cart-footer" hidden>
+        <div class="cart-total"><span id="cart-total-label">Total do pedido</span><strong id="cart-total">R$ 0,00</strong></div>
+        <button class="checkout-button" id="checkout-button" type="button">Continuar pelo WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="checkout-hint" id="checkout-hint">O pedido será preparado para você enviar pelo WhatsApp.</p>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
