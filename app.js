@@ -24,6 +24,8 @@ const image = {
   mousseLimao: "assets/mousse-limao.jpg",
   cheesecakeFrutasVermelhas: "assets/cheesecake-frutas-vermelhas.png",
   mousseMaracuja: "assets/mousse-maracuja.jpg",
+  tortaFrangoRequeijao: "assets/torta-frango-requeijao.jpe",
+  tortaPalmito: "assets/torta-palmito.jpe",
   bolo: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
   mousse: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80",
   chocolate: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80",
@@ -61,6 +63,8 @@ const products = [
   makeProduct("pave-chocolate", "Pavê de chocolate", "Camadas cremosas para dividir e aproveitar • 2 kg.", "Travessas", "2 kg", 100, image.paveChocolate),
   { ...makeProduct("cheesecake-travessa", "Cheesecake de frutas vermelhas", "Cheesecake cremoso servido na travessa • 2 kg.", "Travessas", "2 kg", 120, image.cheesecakeFrutasVermelhas), photoNote: null },
   makeProduct("banoffee", "Banoffee", "Banana, doce de leite e chantilly na travessa • 2 kg.", "Travessas", "2 kg", 100, image.banoffee),
+  makeProduct("torta-frango-requeijao", "Torta de frango com requeijão", "Torta salgada de frango com requeijão • 2 kg • Sob encomenda", "Salgados", "2 kg", 80, image.tortaFrangoRequeijao),
+  makeProduct("torta-palmito", "Torta de palmito", "Torta salgada de palmito • 2 kg • Sob encomenda", "Salgados", "2 kg", 80, image.tortaPalmito),
 ];
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
