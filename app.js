@@ -283,56 +283,7 @@ printButton.addEventListener("click", () => {
     ? `<strong>Subtotal parcial:</strong><strong>${currency.format(total)}</strong><small>Há itens com preço a confirmar</small>`
     : `<strong>Total:</strong><strong>${currency.format(total)}</strong>`;
 
-  const escapeHtml = (value) => String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-  const itemLines = entries.map(([id, count]) => {
-    const product = products.find((item) => item.id === id);
-    const lineTotal = product.price === null ? "A confirmar" : currency.format(product.price * count);
-    return `<div class="item"><div><strong>${count}x ${escapeHtml(product.name)}</strong><small>${escapeHtml(product.description)}</small></div><strong>${lineTotal}</strong></div>`;
-  }).join("");
-  const totalHtml = hasUnpricedItems
-    ? `<strong>Subtotal parcial:</strong><strong>${currency.format(total)}</strong><small>Há itens com preço a confirmar</small>`
-    : `<strong>Total:</strong><strong>${currency.format(total)}</strong>`;
-
-  const printFrame = document.createElement("iframe");
-  printFrame.title = "Comanda Jo's Home";
-  printFrame.style.position = "fixed";
-  printFrame.style.width = "80mm";
-  printFrame.style.height = "0";
-  printFrame.style.border = "0";
-  document.body.appendChild(printFrame);
-  const printDocument = printFrame.contentDocument;
-  printDocument.open();
-  printDocument.write(`<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Comanda Jo's Home</title><style>
-    @page { size: 80mm auto; margin: 4mm; }
-    * { box-sizing: border-box; }
-    body { width: 72mm; margin: 0 auto; color: #000; background: #fff; font-family: "Courier New", monospace; font-size: 13px; }
-    .header { text-align: center; }
-    .header img { width: 28mm; height: 28mm; object-fit: cover; border-radius: 50%; }
-    .header h1 { margin: 2mm 0 0; font-size: 20px; }
-    .header p { margin: 1mm 0 3mm; font-size: 13px; }
-    .meta p { margin: 1mm 0; }
-    .divider { margin: 3mm 0; border-top: 1px dashed #000; }
-    .item { display: grid; grid-template-columns: 1fr auto; gap: 3mm; margin: 2mm 0; font-size: 13px; }
-    .item small { display: block; margin-top: 1mm; }
-    .total { display: grid; grid-template-columns: 1fr auto; font-size: 15px; }
-    .total small { grid-column: 1 / -1; margin-top: 1mm; font-size: 10px; }
-    footer { margin-top: 5mm; text-align: center; }
-  </style></head><body>
-    <header class="header"><img src="${location.origin}${location.pathname.replace(/[^/]*$/, "")}assets/logo-jos-home.jpeg" alt=""><h1>JO'S HOME</h1><p>COMANDA DE PEDIDO</p></header>
-    <div class="meta"><p><strong>Data:</strong> ${date} - ${time}</p><p><strong>Cliente:</strong> ${escapeHtml(name || "Não informado")}</p><p><strong>Telefone:</strong> ${escapeHtml(phone || "Não informado")}</p></div>
-    <div class="divider"></div>${itemLines}<div class="divider"></div><div class="total">${totalHtml}</div><footer>Feito com carinho ♡</footer>
-  </body></html>`);
-  printDocument.close();
-  printFrame.onload = () => {
-    printFrame.contentWindow.focus();
-    printFrame.contentWindow.print();
-    window.setTimeout(() => printFrame.remove(), 1000);
-  };
+  window.requestAnimationFrame(() => window.print());
 });
 
 checkoutButton.addEventListener("click", () => {
