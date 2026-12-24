@@ -67,7 +67,7 @@ const products = [
   makeProduct("torta-holandesa-travessa", "Torta holandesa na travessa", "Sob encomenda • 2 kg", "Travessas", "2 kg", 100, image.tortaHolandesaTravessa),
   makeProduct("bombom-uva", "Bombom de uva na travessa", "Uvas frescas, creme e cobertura de chocolate • 2 kg.", "Travessas", "2 kg", 100, image.bombomUva),
   makeProduct("bombom-morango", "Bombom de morango na travessa", "Morangos, creme e cobertura de chocolate • 2 kg.", "Travessas", "2 kg", 100, image.bombomMorango),
-  makeProduct("torta-morango", "Torta de morango", "Torta de morango • 2 kg", "Travessas", "2 kg", 100, image.tortaMorango),
+  makeProduct("torta-morango", "Torta de morango", "Torta de morango • 2 kg", "Travessas", "2 kg", 120, image.tortaMorango),
   makeProduct("pave-chocolate", "Pavê de chocolate", "Camadas cremosas para dividir e aproveitar • 2 kg.", "Travessas", "2 kg", 100, image.paveChocolate),
   makeProduct("pave-panetone", "Pavê de panetone", "Pavê especial de panetone • 2 kg", "Travessas", "2 kg", 100, image.pavePanetone),
   makeProduct("pave-frutas-vermelhas", "Pavê de frutas vermelhas", "Pavê cremoso de frutas vermelhas • 2 kg", "Travessas", "2 kg", 100, image.paveFrutasVermelhas),
